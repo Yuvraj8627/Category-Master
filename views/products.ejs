@@ -1,0 +1,47 @@
+<form method="post" action="/products/add">
+  <input type="text" name="ProductName" placeholder="Product Name" required />
+  <select name="CategoryId" required>
+    <option value="">Select category</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.CategoryId %>"><%= c.CategoryName %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Add Product</button>
+</form>
+
+<table border="1" cellpadding="5">
+  <thead><tr>
+    <th>ProductId</th><th>ProductName</th><th>Category</th><th>Actions</th>
+  </tr></thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <form method="post" action="/products/action">
+          <td><input name="ProductId" value="<%= p.ProductId %>" readonly /></td>
+          <td><input name="ProductName" value="<%= p.ProductName %>" /></td>
+          <td>
+            <select name="CategoryId" required>
+              <% categories.forEach(c => { %>
+                <option value="<%= c.CategoryId %>" <% if (c.CategoryId === p.CategoryId) { %>selected<% } %>><%= c.CategoryName %></option>
+              <% }) %>
+            </select>
+          </td>
+          <td>
+            <button type="submit" name="action" value="update">Update</button>
+            <button type="submit" name="action" value="delete" onclick="return confirm('Delete?')">Delete</button>
+          </td>
+        </form>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<p>
+  Page <%= page %> of <%= totalPages %>
+  <% if (page > 1) { %>
+    <a href="?page=<%= page - 1 %>&pageSize=<%= pageSize %>">Previous</a>
+  <% } %>
+  <% if (page < totalPages) { %>
+    <a href="?page=<%= page + 1 %>&pageSize=<%= pageSize %>">Next</a>
+  <% } %>
+</p>

@@ -1,0 +1,33 @@
+<% layout('layout', { title: 'Category Master' }) %>
+
+<% if (message) { %>
+<p><%= message %></p>
+<% } %>
+
+<form method="post" action="/categories/add">
+  <input type="text" name="CategoryName" placeholder="Category Name" required />
+  <button type="submit">Add Category</button>
+</form>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% categories.forEach(cat => { %>
+      <tr>
+        <form method="post" action="/categories/update">
+          <td><input name="CategoryId" value="<%= cat.CategoryId %>" readonly /></td>
+          <td><input name="CategoryName" value="<%= cat.CategoryName %>" /></td>
+          <td>
+            <button type="submit">Update</button>
+        </form>
+        <form method="post" action="/categories/delete" style="display:inline;">
+          <input type="hidden" name="CategoryId" value="<%= cat.CategoryId %>"/>
+          <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+        </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

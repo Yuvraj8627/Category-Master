@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= typeof title !== 'undefined' ? title : 'Product CRUD App' %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>My Product CRUD Application</h1>
+
+    <nav style="margin-bottom: 20px;">
+      <a href="/categories">Category Master</a> |
+      <a href="/products">Product Master</a>
+    </nav>
+
+    <hr />
+
+    <%- body %>
+  </div>
+</body>
+</html>
